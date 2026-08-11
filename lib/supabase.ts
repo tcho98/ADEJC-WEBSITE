@@ -1,0 +1,24 @@
+import { createClient } from "@supabase/supabase-js";
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+
+// Client-side / general use (respects Row Level Security)
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+// Server-side only client with elevated rights, used in protected API routes.
+// NEVER import this in a client component.
+export function getSupabaseAdmin() {
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+  return createClient(supabaseUrl, serviceKey);
+}
+
+export type EventRow = {
+  id: string;
+  title: string;
+  description: string;
+  location: string;
+  event_date: string; // ISO date
+  image_url: string | null;
+  created_at: string;
+};

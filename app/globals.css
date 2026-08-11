@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-ink font-body;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display text-ink;
+}
+
+.eyebrow {
+  @apply font-mono text-xs tracking-[0.14em] uppercase text-orange flex items-center gap-2.5 mb-4;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  background: #E8792E;
+}
+
+.btn {
+  @apply inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-display font-semibold text-sm transition-transform hover:-translate-y-0.5;
+}
+.btn-orange {
+  @apply bg-orange text-white hover:shadow-lg hover:shadow-orange/30;
+}
+.btn-outline {
+  @apply border border-blue text-blue;
+}
