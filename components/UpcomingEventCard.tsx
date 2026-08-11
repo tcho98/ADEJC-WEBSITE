@@ -15,7 +15,7 @@ export default function UpcomingEventCard({ event }: { event: EventRow | null })
   };
 
   return (
-    <div className="max-w-[1240px] mx-auto px-8 relative z-10 -mt-40 mb-24">
+    <div className="max-w-[1240px] mx-auto px-8 relative z-10 -mt-20 mb-24">
       <div className="bg-white rounded-2xl shadow-2xl shadow-blue-dark/20 p-7 flex flex-col md:flex-row items-center">
         <div className="relative w-full md:w-[44%] md:mr-8 mb-6 md:mb-0 aspect-[4/3] rounded-2xl overflow-hidden flex-shrink-0">
           <Image

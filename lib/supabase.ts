@@ -22,3 +22,10 @@ export type EventRow = {
   image_url: string | null;
   created_at: string;
 };
+
+export type GalleryPhotoRow = {
+  id: string;
+  image_url: string;
+  caption: string;
+  created_at: string;
+};

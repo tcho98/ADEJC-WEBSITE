@@ -1,29 +1,43 @@
 import Image from "next/image";
+import { supabase, type GalleryPhotoRow } from "@/lib/supabase";
 
-const PHOTOS = [
-  "/hero-basket.jpg",
-  "/photo-tshirt.jpg",
-  "/photo-casquette.jpg",
-  "/photo-pullover.jpg",
-  "/jersey-front.jpg",
-  "/jersey-back.jpg",
-];
+// Page rendue à la demande : toute nouvelle photo ajoutée depuis l'admin
+// apparaît immédiatement, sans redéploiement du site.
+export const dynamic = "force-dynamic";
 
-// Page à ajuster ensemble : reliée pour l'instant aux photos déjà générées.
-// À terme, prévoir un vrai album lié aux événements passés.
+export default async function GalleryPage() {
+  const { data } = await supabase
+    .from("gallery_photos")
+    .select("*")
+    .order("created_at", { ascending: false });
 
-export default function GalleryPage() {
+  const photos = (data ?? []) as GalleryPhotoRow[];
+
   return (
     <main className="max-w-[1240px] mx-auto px-8 py-20">
       <p className="eyebrow">Galerie</p>
       <h1 className="text-3xl font-bold mb-10">Sur le terrain</h1>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        {PHOTOS.map((src) => (
-          <div key={src} className="relative aspect-square rounded-xl overflow-hidden">
-            <Image src={src} alt="" fill className="object-cover" />
-          </div>
-        ))}
-      </div>
+
+      {photos.length === 0 ? (
+        <p className="text-ink-soft">
+          Les premières photos arrivent bientôt — revenez après notre prochain événement.
+        </p>
+      ) : (
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          {photos.map((photo, i) => (
+            <div key={photo.id} className="relative aspect-square rounded-xl overflow-hidden">
+              <Image
+                src={photo.image_url}
+                alt={photo.caption || ""}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 50vw, 33vw"
+                loading={i < 6 ? "eager" : "lazy"}
+              />
+            </div>
+          ))}
+        </div>
+      )}
     </main>
   );
 }

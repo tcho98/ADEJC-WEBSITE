@@ -32,3 +32,5 @@ on conflict (id) do nothing;
 create policy "Public can view event images"
   on storage.objects for select
   using (bucket_id = 'event-images');
+
+  

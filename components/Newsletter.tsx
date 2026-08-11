@@ -16,7 +16,7 @@ export default function Newsletter() {
   return (
     <section className="py-0 pb-24">
       <div className="max-w-[1240px] mx-auto px-8">
-        <div className="bg-gradient-to-br from-orange to-orange-dark rounded-3xl px-8 py-14 text-center">
+        <div className="bg-gradient-to-br from-orange to-orange-dark rounded-3xl px-8 py-14 mt-20 text-center">
           <h2 className="text-white text-2xl md:text-3xl font-bold mb-6">
             Abonnez-vous à notre newsletter
           </h2>
