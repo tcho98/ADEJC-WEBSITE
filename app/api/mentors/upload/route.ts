@@ -10,6 +10,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Aucun fichier reçu" }, { status: 400 });
   }
 
+  if (!file.type.startsWith("image/")) {
+    return NextResponse.json({ error: "Seules les images sont acceptées" }, { status: 400 });
+  }
+
+  const MAX_SIZE = 8 * 1024 * 1024; // 8 Mo
+  if (file.size > MAX_SIZE) {
+    return NextResponse.json({ error: "Image trop lourde (8 Mo maximum)" }, { status: 400 });
+  }
+
   const admin = getSupabaseAdmin();
   const ext = file.name.split(".").pop() || "jpg";
   const filename = `${crypto.randomUUID()}.${ext}`;

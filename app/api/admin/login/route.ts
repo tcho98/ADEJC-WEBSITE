@@ -1,10 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createSessionToken } from "@/lib/auth";
+import { createSessionToken, timingSafeEqual } from "@/lib/auth";
+
+// Ralentit volontairement chaque tentative (réussie ou non) pour limiter
+// les attaques par force brute sur le mot de passe admin.
+function delay(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 export async function POST(req: NextRequest) {
-  const { password } = await req.json();
+  await delay(800);
 
-  if (!password || password !== process.env.ADMIN_PASSWORD) {
+  const { password } = await req.json();
+  const adminPassword = process.env.ADMIN_PASSWORD || "";
+
+  const valid =
+    typeof password === "string" &&
+    password.length > 0 &&
+    timingSafeEqual(password, adminPassword);
+
+  if (!valid) {
     return NextResponse.json({ error: "Mot de passe incorrect" }, { status: 401 });
   }
 
