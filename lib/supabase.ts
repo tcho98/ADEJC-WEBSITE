@@ -29,3 +29,24 @@ export type GalleryPhotoRow = {
   caption: string;
   created_at: string;
 };
+
+export type MentorRow = {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  photo_url: string | null;
+  display_order: number;
+  created_at: string;
+};
+
+export type ArticleRow = {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string;
+  image_url: string | null;
+  published_at: string;
+  created_at: string;
+};

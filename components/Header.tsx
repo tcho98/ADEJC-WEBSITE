@@ -39,12 +39,6 @@ export default function Header() {
         </div>
 
         <div className="flex items-center gap-5">
-          <Link
-            href="/admin/login"
-            className="hidden sm:block font-display text-sm font-semibold text-blue"
-          >
-            Connexion
-          </Link>
           <Link href="/contact" className="btn btn-orange">
             Nous rejoindre
           </Link>

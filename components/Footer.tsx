@@ -49,7 +49,12 @@ export default function Footer() {
         </div>
         <div className="flex justify-between flex-wrap gap-2.5 pt-6 text-sm text-ink-soft">
           <span>Douala, Cameroun — contact@adejc-cm.org</span>
-          <span>© {new Date().getFullYear()} ADEJC. Tous droits réservés.</span>
+          <div className="flex items-center gap-4">
+            <span>© {new Date().getFullYear()} ADEJC. Tous droits réservés.</span>
+            <Link href="/admin/login" className="text-ink-soft/50 hover:text-orange text-xs">
+              Espace équipe
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

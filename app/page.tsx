@@ -28,7 +28,7 @@ export default async function HomePage() {
       <Foundation />
       <PartnerSection />
       <MentorsSection />
-      <NewsGrid />
+      <NewsGrid limit={3} />
       <StatsBar />
       <Newsletter />
     </main>

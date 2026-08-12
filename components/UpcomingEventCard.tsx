@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { EventRow } from "@/lib/supabase";
@@ -15,7 +18,7 @@ export default function UpcomingEventCard({ event }: { event: EventRow | null })
   };
 
   return (
-    <div className="max-w-[1240px] mx-auto px-8 relative z-10 -mt-20 mb-24">
+    <div className="max-w-[1240px] mx-auto px-8 relative z-10 -mt-40 mb-24">
       <div className="bg-white rounded-2xl shadow-2xl shadow-blue-dark/20 p-7 flex flex-col md:flex-row items-center">
         <div className="relative w-full md:w-[44%] md:mr-8 mb-6 md:mb-0 aspect-[4/3] rounded-2xl overflow-hidden flex-shrink-0">
           <Image
@@ -49,26 +52,45 @@ export default function UpcomingEventCard({ event }: { event: EventRow | null })
   );
 }
 
-function Countdown({ targetDate }: { targetDate: string }) {
+function getRemaining(targetDate: string) {
   const target = new Date(targetDate).getTime();
-  const now = Date.now();
-  const diff = Math.max(0, target - now);
+  const diff = Math.max(0, target - Date.now());
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
+}
 
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+function Countdown({ targetDate }: { targetDate: string }) {
+  // Calculé à null au premier rendu pour éviter un écart entre le rendu
+  // serveur et le premier rendu client (hydratation), puis mis à jour
+  // chaque seconde une fois monté dans le navigateur.
+  const [remaining, setRemaining] = useState<ReturnType<typeof getRemaining> | null>(null);
+
+  useEffect(() => {
+    setRemaining(getRemaining(targetDate));
+    const timer = setInterval(() => {
+      setRemaining(getRemaining(targetDate));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [targetDate]);
+
+  const r = remaining ?? getRemaining(targetDate);
 
   const boxes = [
-    [days, "JOURS"],
-    [hours, "HR"],
-    [minutes, "MIN"],
+    [r.days, "JOURS"],
+    [r.hours, "HR"],
+    [r.minutes, "MIN"],
+    [r.seconds, "SEC"],
   ] as const;
 
   return (
     <div className="flex gap-3.5 mb-4">
       {boxes.map(([n, label]) => (
         <div key={label} className="text-center">
-          <div className="bg-offwhite text-blue font-display font-extrabold text-xl rounded-lg w-[52px] h-[52px] flex items-center justify-center">
+          <div className="bg-offwhite text-blue font-display font-extrabold text-xl rounded-lg w-[52px] h-[52px] flex items-center justify-center tabular-nums">
             {String(n).padStart(2, "0")}
           </div>
           <div className="text-[0.7rem] text-ink-soft mt-1.5 font-mono">{label}</div>

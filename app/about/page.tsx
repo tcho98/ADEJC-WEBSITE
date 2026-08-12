@@ -1,9 +1,20 @@
 import Image from "next/image";
+import { supabase, type MentorRow } from "@/lib/supabase";
 
 // Page à ajuster ensemble : contenu de repère en attendant les vrais
-// textes/photos (fondateur, équipe, historique détaillé).
+// textes (fondateur, historique détaillé). Les mentors, eux, viennent
+// maintenant de Supabase — gérables depuis /admin/mentors.
+export const dynamic = "force-dynamic";
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { data } = await supabase
+    .from("mentors")
+    .select("*")
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  const mentors = (data ?? []) as MentorRow[];
+
   return (
     <main>
       <section className="max-w-[900px] mx-auto px-8 py-20">
@@ -46,25 +57,31 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ---- Équipe / mentors ---- */}
+      {/* ---- Équipe / mentors (dynamique, gérable depuis /admin/mentors) ---- */}
       <section className="max-w-[1000px] mx-auto px-8 py-20">
         <p className="eyebrow">Notre équipe</p>
         <h2 className="text-2xl font-bold mb-10">Les mentors ADEJC</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-          {[
-            { img: "/mentor-1.jpg", name: "[Nom à venir]", role: "Mentor" },
-            { img: "/mentor-2.jpg", name: "[Nom à venir]", role: "Mentore" },
-            { img: "/mentor-3.jpg", name: "[Nom à venir]", role: "Coach basket" },
-          ].map((m) => (
-            <div key={m.img}>
-              <div className="relative aspect-square rounded-xl overflow-hidden mb-3">
-                <Image src={m.img} alt={m.name} fill className="object-cover" />
+
+        {mentors.length === 0 ? (
+          <p className="text-ink-soft">
+            [Les mentors ajoutés depuis /admin/mentors apparaîtront ici.]
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            {mentors.map((m) => (
+              <div key={m.id}>
+                <div className="relative aspect-square rounded-xl overflow-hidden mb-3 bg-ink/5">
+                  {m.photo_url && (
+                    <Image src={m.photo_url} alt={m.name} fill className="object-cover" />
+                  )}
+                </div>
+                <p className="font-display font-semibold">{m.name}</p>
+                {m.role && <p className="text-sm text-ink-soft">{m.role}</p>}
+                {m.bio && <p className="text-sm text-ink-soft mt-1">{m.bio}</p>}
               </div>
-              <p className="font-display font-semibold">{m.name}</p>
-              <p className="text-sm text-ink-soft">{m.role}</p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </section>
     </main>
   );
