@@ -50,3 +50,12 @@ export type ArticleRow = {
   published_at: string;
   created_at: string;
 };
+
+export type MemberRow = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  created_at: string;
+};

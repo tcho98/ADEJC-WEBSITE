@@ -11,12 +11,16 @@ export async function middleware(req: NextRequest) {
     "/admin/gallery",
     "/admin/mentors",
     "/admin/articles",
+    "/admin/members",
   ];
   const protectedApiPrefixes = [
     "/api/events",
     "/api/gallery",
     "/api/mentors",
     "/api/articles",
+    // /api/members n'est PAS ici : cette route vérifie elle-même la
+    // session admin (uniquement pour GET/DELETE), car son POST doit
+    // rester accessible à tous les visiteurs (formulaire d'inscription).
   ];
 
   // Protège les pages du tableau de bord admin
@@ -43,6 +47,7 @@ export const config = {
     "/admin/gallery/:path*",
     "/admin/mentors/:path*",
     "/admin/articles/:path*",
+    "/admin/members/:path*",
     "/api/events/:path*",
     "/api/gallery/:path*",
     "/api/mentors/:path*",

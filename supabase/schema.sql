@@ -34,3 +34,20 @@ create policy "Public can view event images"
   using (bucket_id = 'event-images');
 
   
+-- ============ MEMBRES ============
+-- Contrairement aux autres tables, celle-ci n'a AUCUNE policy publique :
+-- ni lecture, ni écriture directe. Tout passe par les routes /api/members
+-- côté serveur — l'inscription (POST) est ouverte à tous dans le code de
+-- la route elle-même, la liste (GET) exige la session admin. Ça protège
+-- les emails/téléphones des membres de toute lecture publique directe.
+
+create table if not exists members (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  email text not null,
+  phone text not null default '',
+  message text not null default '',
+  created_at timestamptz not null default now()
+);
+
+alter table members enable row level security;

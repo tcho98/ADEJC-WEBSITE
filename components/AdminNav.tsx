@@ -5,6 +5,7 @@ const SECTIONS = [
   { href: "/admin/gallery", label: "Galerie" },
   { href: "/admin/mentors", label: "Mentors" },
   { href: "/admin/articles", label: "Articles" },
+  { href: "/admin/members", label: "Membres" },
 ];
 
 export default function AdminNav({ current }: { current: string }) {
